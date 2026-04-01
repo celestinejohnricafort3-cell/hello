@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Breach</title>
+<style>
+    body {
+        background: black;
+        color: #00ff00;
+        font-family: "Courier New", monospace;
+        overflow: hidden;
+    }
+
+    .terminal {
+        padding: 20px;
+        white-space: pre-line;
+        font-size: 16px;
+    }
+
+    .warning {
+        color: red;
+        font-size: 28px;
+        text-align: center;
+        margin-top: 20px;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<div class="warning">⚠ SYSTEM BREACH DETECTED ⚠</div>
+<div class="terminal" id="terminal"></div>
+
+<script>
+const messages = [
+    "Initializing hack protocol...",
+    "Bypassing firewall...",
+    "Accessing personal files...",
+    "Downloading data...",
+    "Injecting malware...",
+    "Tracking IP address...",
+    "Location found: Philippines",
+    "Accessing webcam...",
+    "Uploading to dark web...",
+    "System compromised."
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+function typeLine() {
+    if (i < messages.length) {
+        terminal.innerHTML += "> " + messages[i] + "\n";
+        i++;
+        setTimeout(typeLine, Math.random() * 1000 + 500);
+    } else {
+        terminal.innerHTML += "\n>>> ALL DATA EXPOSED <<<";
+    }
+}
+
+setTimeout(typeLine, 1000);
+
+// Fullscreen effect
+function goFullScreen() {
+    if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+    }
+}
+
+setTimeout(goFullScreen, 1500);
+</script>
+
+</body>
+</html>
